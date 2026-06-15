@@ -3,155 +3,215 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Three Views — Ch. 11</title>
+<title>Three Views — Grade 8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,800;9..40,900&family=DM+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0f0d0b;--surface:#181512;--surface2:#201d18;
-  --chalk:#f0ece3;--chalk2:#b8b2a7;--chalk3:#716b62;--rule:#2a2520;
-  --blue:#6ba3d6;--amber:#e8a840;--rose:#e07090;--green:#5dbf8a;
-  --display:'Playfair Display',Georgia,serif;
-  --mono:'DM Mono',monospace;--body:'DM Sans',sans-serif;
+  --bg1:#fddcb5;--bg2:#dff2e0;
+  --card:#fff;--border:#1a1a2e;
+  --ink:#1a1a2e;--ink2:#4a4a5a;--ink3:#9090a0;
+  --teal:#4ecdc4;--orange:#ff6b35;--yellow:#ffd93d;--red:#e63946;--purple:#a78bfa;--green:#2a9d8f;
+  --sans:'DM Sans',system-ui,sans-serif;--mono:'DM Mono',monospace;
 }
-html,body{background:var(--bg);color:var(--chalk)}
-body{font-family:var(--body);min-height:100vh;-webkit-font-smoothing:antialiased;padding:0}
+html{background:linear-gradient(135deg,var(--bg1) 0%,#fef6e8 50%,var(--bg2) 100%);min-height:100vh}
+body{font-family:var(--sans);color:var(--ink);min-height:100vh;padding:32px 24px;display:flex;flex-direction:column;align-items:center}
+
+/* PAGE CARD */
+.page-card{background:var(--card);border:2px solid var(--border);border-radius:24px;width:100%;max-width:960px;overflow:hidden}
 
 /* HEADER */
-.header{padding:20px 24px 16px;border-bottom:1px solid var(--rule)}
-.chap-tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--chalk3);margin-bottom:7px}
-.main-title{font-family:var(--display);font-size:clamp(26px,6vw,52px);font-weight:900;
-  line-height:.95;color:var(--chalk)}
-.main-title em{font-style:italic;color:var(--blue)}
-.subtitle{font-family:var(--mono);font-size:12px;color:var(--chalk3);margin-top:8px;
-  line-height:1.65;max-width:500px}
+.card-header{padding:28px 36px 22px}
+.activity-pill{display:inline-flex;align-items:center;gap:6px;background:var(--yellow);border:2px solid var(--border);border-radius:30px;padding:4px 14px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.activity-pill::before{content:'★';font-size:10px}
+.page-title{font-size:clamp(24px,4vw,40px);font-weight:900;line-height:1.05;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.t-pill{color:#fff;border:2px solid var(--border);border-radius:12px;padding:3px 16px;font-style:italic;font-size:inherit;display:inline-block}
+.page-desc{font-size:15px;color:var(--ink2);line-height:1.6;max-width:600px}
+.page-desc em{color:var(--red);font-style:italic;font-weight:700}
 
-/* PRESETS + LAYER STRIP */
-.controls-strip{padding:12px 24px;background:var(--surface);border-bottom:1px solid var(--rule);
-  display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.cs-lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--chalk3);flex-shrink:0}
-.ctrl-btn{padding:7px 14px;border:1px solid var(--chalk3);background:transparent;
-  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--chalk3);cursor:pointer;transition:all .15s}
-.ctrl-btn:hover{border-color:var(--chalk);color:var(--chalk)}
-.ctrl-btn.active{background:var(--chalk);color:var(--bg);border-color:var(--chalk)}
-/* Layer buttons get their color */
-.ctrl-btn.layer-1.active{background:var(--blue);border-color:var(--blue);color:var(--bg)}
-.ctrl-btn.layer-2.active{background:var(--amber);border-color:var(--amber);color:var(--bg)}
-.ctrl-btn.layer-3.active{background:var(--rose);border-color:var(--rose);color:var(--bg)}
-.ctrl-btn.layer-1{color:var(--blue);border-color:var(--blue)}
-.ctrl-btn.layer-2{color:var(--amber);border-color:var(--amber)}
-.ctrl-btn.layer-3{color:var(--rose);border-color:var(--rose)}
-.sep{width:1px;height:20px;background:var(--rule);flex-shrink:0}
+/* BODY LAYOUTS */
+.two-col{display:grid;grid-template-columns:1fr 280px;border-top:1px dashed #d0d0d8}
+.two-col-wide{display:grid;grid-template-columns:1fr 320px;border-top:1px dashed #d0d0d8}
+.one-col{border-top:1px dashed #d0d0d8}
+.left-col{padding:24px 28px;border-right:1px dashed #d0d0d8;display:flex;flex-direction:column;gap:20px}
+.right-col{padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.full-col{padding:24px 28px;display:flex;flex-direction:column;gap:20px}
 
-/* MAIN LAYOUT */
-.main-layout{display:grid;grid-template-columns:auto 1fr;gap:0;min-height:300px;
-  border-bottom:1px solid var(--rule)}
-@media(max-width:600px){.main-layout{grid-template-columns:1fr}}
+/* SECTION LABELS */
+.sec{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sec-dot{width:13px;height:13px;border-radius:50%;flex-shrink:0}
+.sec-title{font-size:14px;font-weight:800;color:var(--ink)}
+.sec-rule{flex:1;border:none;border-top:1px dashed #d8d8e0}
 
-/* GRID SIDE */
-.grid-side{padding:18px 20px;border-right:1px solid var(--rule);
-  display:flex;flex-direction:column;gap:8px;background:var(--surface)}
-.grid-head{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--chalk3)}
-.cube-grid{display:grid;gap:3px;padding:3px;background:var(--rule)}
-.cube-cell{
-  width:36px;height:36px;background:var(--surface2);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:2px;user-select:none;transition:background .08s;
-  border:1.5px solid transparent;
+/* INFO CARDS (right col) */
+.info-card{background:#fff;border:2px solid var(--border);border-radius:18px;padding:14px 16px}
+.info-card + .info-card{margin-top:0}
+
+/* CONTROLS — sliders */
+.ctrl-block{display:flex;flex-direction:column;gap:5px}
+.ctrl-head{display:flex;justify-content:space-between;align-items:baseline}
+.ctrl-lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.ctrl-val{font-family:var(--mono);font-size:24px;font-weight:700}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:3px;background:#e8e8e8;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;cursor:pointer;border:2px solid var(--border)}
+
+/* TABS / SCENARIO BUTTONS */
+.tab-row{display:flex;gap:8px;flex-wrap:wrap;padding:16px 28px;border-bottom:1px dashed #d0d0d8;background:#fafafa}
+.tab-btn{padding:8px 18px;border:2px solid #d0d0d8;border-radius:30px;background:#fff;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;transition:all .14s}
+.tab-btn:hover{border-color:var(--teal);color:var(--teal)}
+.tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab-btn.active-orange{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+/* STEP NAV */
+.step-nav{display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px dashed #d0d0d8;background:#fafafa}
+.step-btn{padding:8px 20px;border:2px solid var(--border);border-radius:30px;font-family:var(--sans);font-size:13px;font-weight:800;cursor:pointer;background:#fff;color:var(--ink2);transition:all .14s}
+.step-btn:hover:not(:disabled){background:#f5f5f5}
+.step-btn:disabled{opacity:.35;cursor:default}
+.step-btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.step-btn.primary:hover{background:#3ab5ac}
+.step-dots{display:flex;gap:6px}
+.sdot{width:9px;height:9px;border-radius:50%;background:#d8d8e0;transition:all .15s}
+.sdot.done{background:var(--teal)}
+.sdot.cur{background:var(--teal);transform:scale(1.3)}
+.step-lbl{flex:1;font-size:14px;font-weight:700;color:var(--ink)}
+
+/* STEP BANNER */
+.step-banner{padding:14px 28px;background:#fffbe6;border-bottom:1px dashed #d0d0d8;display:flex;align-items:baseline;gap:10px}
+.step-num{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--orange);flex-shrink:0}
+.step-text{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+
+/* CANVAS AREA */
+.canvas-wrap{background:#f4f8ff;border-radius:0;overflow:hidden;position:relative}
+canvas{display:block;width:100%;height:auto}
+
+/* FACT / STATS ROWS */
+.fact-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px dashed #e8e8e8}
+.fact-row:last-child{border-bottom:none}
+.fact-lbl{font-size:13px;color:var(--ink2)}
+.fact-val{font-family:var(--mono);font-size:16px;font-weight:700}
+
+/* TALLY BUTTONS */
+.tally{display:flex;align-items:center;gap:8px}
+.tally-btn{width:36px;height:36px;border:2px solid var(--border);border-radius:10px;background:#fff;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .12s;color:var(--ink2)}
+.tally-btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tally-num{font-family:var(--mono);font-size:28px;font-weight:700;min-width:40px;text-align:center}
+
+/* VERDICT STRIP */
+.verdict-strip{padding:14px 28px;font-size:15px;font-weight:700;border-top:1px dashed #d0d0d8}
+.verdict-ok{background:#e8faf9;color:var(--green)}
+.verdict-fail{background:#fef0ee;color:#c0441e}
+
+/* INSIGHT STRIP */
+.insight-strip{padding:16px 28px;font-size:14px;color:var(--ink2);line-height:1.7;background:#fffbe6;border-top:1px dashed #d0d0d8}
+.insight-strip strong{color:var(--ink);font-weight:700}
+
+/* NUMBER CIRCLES */
+.num-circle{width:26px;height:26px;border-radius:50%;background:var(--yellow);border:2px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+
+/* FLOATING SHAPES */
+.shape{position:fixed;pointer-events:none;z-index:-1}
+.sh-circle{width:56px;height:56px;border-radius:50%;background:#ff6b6b;opacity:.65;top:80px;left:calc(50% - 530px)}
+.sh-tri{width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:38px solid #4ecdc4;opacity:.65;bottom:180px;right:calc(50% - 530px)}
+.sh-star{font-size:34px;line-height:1;opacity:.55;top:200px;right:calc(50% - 510px)}
+.sh-sq{width:36px;height:36px;border-radius:8px;background:#a78bfa;opacity:.55;bottom:90px;left:calc(50% - 510px);transform:rotate(15deg)}
+
+@media(max-width:740px){
+  body{padding:12px}
+  .two-col,.two-col-wide{grid-template-columns:1fr}
+  .left-col{border-right:none;border-bottom:1px dashed #d0d0d8}
+  .card-header,.full-col,.left-col,.right-col{padding-left:18px;padding-right:18px}
+  .tab-row,.step-nav,.step-banner,.verdict-strip,.insight-strip{padding-left:18px;padding-right:18px}
 }
-.cube-cell:hover:not(.filled){background:#2a2520}
-.cube-cell.filled.l0{background:rgba(107,163,214,.7);border-color:var(--blue)}
-.cube-cell.filled.l1{background:rgba(232,168,64,.7);border-color:var(--amber)}
-.cube-cell.filled.l2{background:rgba(224,112,144,.7);border-color:var(--rose)}
-.cube-cell.filled.l0:hover{background:rgba(107,163,214,.9)}
-.cube-cell.filled.l1:hover{background:rgba(232,168,64,.9)}
-.cube-cell.filled.l2:hover{background:rgba(224,112,144,.9)}
-.grid-hint{font-family:var(--mono);font-size:9px;color:var(--chalk3);letter-spacing:.05em}
+.page-card{max-width:960px}
 
-/* ISO SIDE */
-.iso-side{display:flex;flex-direction:column}
-.iso-head{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--chalk3);padding:10px 16px 0;background:var(--surface)}
-canvas#iso-cvs{display:block;width:100%;cursor:grab;background:var(--bg)}
-canvas#iso-cvs:active{cursor:grabbing}
+/* CUBE GRID CELLS */
+.cube-cell{
+  width:36px;height:36px;border-radius:6px;cursor:pointer;
+  border:2px solid #d8d8e0;background:#f0f4ff;
+  transition:background .1s,border-color .1s;
+  touch-action:none;
+}
+.cube-cell:hover{border-color:var(--teal);background:#d8f5f3}
+.cube-cell.filled{border-color:transparent}
+.cube-cell.filled.l0{background:#6ba3d6;border-color:#3a78b0}
+.cube-cell.filled.l1{background:#e8a840;border-color:#b87a10}
+.cube-cell.filled.l2{background:#e07090;border-color:#b04060}
 
-/* THREE VIEWS */
-.views-section{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--rule)}
-@media(max-width:480px){.views-section{grid-template-columns:1fr}}
-.view-panel{border-right:1px solid var(--rule);display:flex;flex-direction:column}
-.view-panel:last-child{border-right:none}
-.view-head{padding:10px 16px;font-family:var(--mono);font-size:10px;font-weight:600;
-  letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
-.view-head.front{color:var(--rose)}
-.view-head.top{color:var(--blue)}
-.view-head.side{color:var(--green)}
-canvas.view-cvs{display:block;width:100%}
-
-/* INSIGHT */
-.insight-row{padding:16px 24px;display:grid;grid-template-columns:3px 1fr;gap:14px;
-  border-top:1px solid var(--rule)}
-.ins-bar{background:var(--amber)}
-.ins-text{font-size:13px;line-height:1.75;color:var(--chalk2)}
-.ins-text strong{color:var(--chalk)}
 </style>
 </head>
 <body>
-
-<div class="header">
-  <div class="chap-tag">Ch. 11 · 3D Shapes &amp; Nets</div>
-  <div class="main-title">Three <em>Views</em></div>
-  <div class="subtitle">Place cubes in a 5×5×3 grid. Front, top, and side views update live. Drag the 3D view to rotate.</div>
-</div>
-
-<div class="controls-strip">
-  <span class="cs-lbl">Preset</span>
-  <button class="ctrl-btn" id="p-L">L-shape</button>
-  <button class="ctrl-btn" id="p-stair">Staircase</button>
-  <button class="ctrl-btn" id="p-T">T-shape</button>
-  <button class="ctrl-btn" id="p-clear">Clear</button>
-  <div class="sep"></div>
-  <span class="cs-lbl">Layer</span>
-  <button class="ctrl-btn layer-1 active" id="l0">Layer 1</button>
-  <button class="ctrl-btn layer-2" id="l1">Layer 2</button>
-  <button class="ctrl-btn layer-3" id="l2">Layer 3</button>
-</div>
-
-<div class="main-layout">
-  <div class="grid-side">
-    <div class="grid-head" id="grid-head">Layer 1 — click to place</div>
-    <div class="cube-grid" id="cube-grid"></div>
-    <div class="grid-hint">FRONT VIEW → looks from bottom row</div>
+<div class="shape sh-circle"></div>
+<div class="shape sh-tri"></div>
+<div class="shape sh-star">★</div>
+<div class="shape sh-sq"></div>
+<div class="page-card">
+  <div class="card-header">
+    <div class="activity-pill">Ch 11 · 3D Shapes & Nets</div>
+    <div class="page-title">Three <span class="t-pill" style="background:var(--teal)">Views</span></div>
+    <p class="page-desc">Place cubes in the grid. Front, top, and side views update live. <em>Drag the 3D model to rotate it.</em></p>
   </div>
-  <div class="iso-side">
-    <div class="iso-head">3D view — drag to rotate</div>
-    <canvas id="iso-cvs" height="300"></canvas>
-  </div>
-</div>
 
-<div class="views-section">
-  <div class="view-panel">
-    <div class="view-head front">Front view</div>
-    <canvas class="view-cvs" id="cvs-front" height="120"></canvas>
-  </div>
-  <div class="view-panel">
-    <div class="view-head top">Top view</div>
-    <canvas class="view-cvs" id="cvs-top" height="120"></canvas>
-  </div>
-  <div class="view-panel">
-    <div class="view-head side">Side view (right)</div>
-    <canvas class="view-cvs" id="cvs-side" height="120"></canvas>
-  </div>
-</div>
 
-<div class="insight-row">
-  <div class="ins-bar"></div>
-  <p class="ins-text"><strong>Front view</strong> shows what you see looking directly from the front. <strong>Top view</strong> is the shadow looking straight down. <strong>Side view</strong> shows the right-side profile. Two completely different structures can share all three views — projections do not uniquely determine a 3D object.</p>
+  <!-- PRESET + LAYER CONTROLS -->
+  <div class="tab-row" style="flex-wrap:wrap;gap:8px">
+    <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)">Preset:</span>
+    <button class="tab-btn" id="p-L">L-shape</button>
+    <button class="tab-btn" id="p-stair">Staircase</button>
+    <button class="tab-btn" id="p-T">T-shape</button>
+    <button class="tab-btn" id="p-clear" style="color:var(--red);border-color:var(--red)">Clear</button>
+    <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-left:8px">Layer:</span>
+    <button class="tab-btn active" id="l0">Layer 1</button>
+    <button class="tab-btn" id="l1">Layer 2</button>
+    <button class="tab-btn" id="l2">Layer 3</button>
+  </div>
+
+  <!-- MAIN LAYOUT: grid (left) + 3D iso (right) -->
+  <div class="two-col-wide" style="min-height:340px">
+    <div class="left-col" style="background:#f4f8ff">
+      <div id="grid-head" style="font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:10px"></div>
+      <div id="cube-grid" style="display:grid;gap:3px;margin-bottom:8px"></div>
+      <div style="font-size:12px;color:var(--ink3)">↑ FRONT VIEW looks from bottom row</div>
+    </div>
+    <div class="right-col" style="padding:0">
+      <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px dashed #d0d0d8">
+        <span style="font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;flex:1">3D view — drag to rotate</span>
+        <button id="iso-zoom-out" style="width:28px;height:28px;border:1.5px solid #d0d0d8;border-radius:8px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;line-height:1">−</button>
+        <span id="iso-zoom-lbl" style="font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:var(--ink3);min-width:36px;text-align:center">1×</span>
+        <button id="iso-zoom-in"  style="width:28px;height:28px;border:1.5px solid #d0d0d8;border-radius:8px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;line-height:1">+</button>
+      </div>
+      <canvas id="iso-cvs" style="display:block;width:100%;cursor:grab;background:#f4f8ff"></canvas>
+    </div>
+  </div>
+
+  <!-- THREE PROJECTION VIEWS -->
+  <div style="border-top:1px dashed #d0d0d8">
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px dashed #d0d0d8;background:#fafafa">
+      <span style="font-size:12px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;flex:1">Projection views</span>
+      <button id="proj-zoom-out" style="width:28px;height:28px;border:1.5px solid #d0d0d8;border-radius:8px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;line-height:1">−</button>
+      <span id="proj-zoom-lbl" style="font-family:'DM Mono',monospace;font-size:12px;font-weight:700;color:var(--ink3);min-width:36px;text-align:center">1×</span>
+      <button id="proj-zoom-in"  style="width:28px;height:28px;border:1.5px solid #d0d0d8;border-radius:8px;background:#fff;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;line-height:1">+</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr">
+    <div style="padding:14px;border-right:1px dashed #d0d0d8;text-align:center">
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-bottom:8px">Front view</div>
+      <canvas id="cvs-front" height="120" style="display:block;width:100%;border-radius:8px;border:1.5px solid #e0e0e0;background:#f8f8f8"></canvas>
+    </div>
+    <div style="padding:14px;border-right:1px dashed #d0d0d8;text-align:center">
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--orange);margin-bottom:8px">Top view</div>
+      <canvas id="cvs-top" height="120" style="display:block;width:100%;border-radius:8px;border:1.5px solid #e0e0e0;background:#f8f8f8"></canvas>
+    </div>
+    <div style="padding:14px;text-align:center">
+      <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--purple);margin-bottom:8px">Side view (right)</div>
+      <canvas id="cvs-side" height="120" style="display:block;width:100%;border-radius:8px;border:1.5px solid #e0e0e0;background:#f8f8f8"></canvas>
+    </div>
+    </div>
+  </div>
+
+  <div class="insight-strip">
+    <strong>Front</strong> = looking from the front. <strong>Top</strong> = shadow straight down. <strong>Side</strong> = right-side profile. Two different 3D structures can share the same three views — projections don't uniquely determine a shape.
+  </div>
+
 </div>
 
 <script>
@@ -165,6 +225,13 @@ let activeLayer=0;
 let isDragging=false,dragVal=false;
 // Rotation for iso view (user-adjustable)
 let isoAngleY=30, isoAngleX=20; // degrees
+let isoZoom=1.0;   // multiplier for 3D view scale
+let projZoom=1.0;  // multiplier for projection cell size
+const ZOOM_STEPS=[0.5,0.65,0.8,1.0,1.25,1.5,2.0,2.5,3.0];
+function zoomLabel(z){return z<1?Math.round(z*100)+'%':z+'×';}
+function nearestStep(z){return ZOOM_STEPS.reduce((a,b)=>Math.abs(b-z)<Math.abs(a-z)?b:a);}
+function stepUp(z){const i=ZOOM_STEPS.indexOf(nearestStep(z));return ZOOM_STEPS[Math.min(i+1,ZOOM_STEPS.length-1)];}
+function stepDown(z){const i=ZOOM_STEPS.indexOf(nearestStep(z));return ZOOM_STEPS[Math.max(i-1,0)];}
 
 function setPreset(p){
   cubes=Array.from({length:LAYERS},()=>Array.from({length:ROWS},()=>new Array(COLS).fill(false)));
@@ -252,10 +319,10 @@ function drawProj(canvasId,grid,flipY){
   cvs.style.width=W+'px';cvs.style.height=H+'px';
   const ctx=cvs.getContext('2d');
   ctx.scale(PR,PR);
-  ctx.fillStyle='#181512';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#f8f8f8';ctx.fillRect(0,0,W,H);
 
   const rows=grid.length,cols=grid[0].length;
-  const cs=Math.min(Math.floor((W-16)/cols),Math.floor((H-16)/rows));
+  const cs=Math.min(Math.floor((W-16)/cols),Math.floor((H-16)/rows))*projZoom;
   const tw=cols*cs,th=rows*cs;
   const ox=(W-tw)/2,oy=(H-th)/2;
 
@@ -268,12 +335,12 @@ function drawProj(canvasId,grid,flipY){
         ctx.fillStyle=LAYER_COLORS[layerIdx]+'cc';ctx.fillRect(x+1,y+1,cs-2,cs-2);
         ctx.strokeStyle=LAYER_COLORS[layerIdx];ctx.lineWidth=1;ctx.strokeRect(x+1,y+1,cs-2,cs-2);
       } else {
-        ctx.fillStyle='#2a2520';ctx.fillRect(x+1,y+1,cs-2,cs-2);
+        ctx.fillStyle='#e8e8e8';ctx.fillRect(x+1,y+1,cs-2,cs-2);
       }
     }
   }
   // Grid lines
-  ctx.strokeStyle='#2a2520';ctx.lineWidth=1;
+  ctx.strokeStyle='#d0d0d8';ctx.lineWidth=1;
   for(let r=0;r<=rows;r++){ctx.beginPath();ctx.moveTo(ox,oy+r*cs);ctx.lineTo(ox+tw,oy+r*cs);ctx.stroke();}
   for(let c=0;c<=cols;c++){ctx.beginPath();ctx.moveTo(ox+c*cs,oy);ctx.lineTo(ox+c*cs,oy+th);ctx.stroke();}
 }
@@ -288,9 +355,9 @@ function drawIso(){
   cvs.style.width=W+'px';cvs.style.height=H+'px';
   const ctx=cvs.getContext('2d');
   ctx.scale(PR,PR);
-  ctx.fillStyle='#0f0d0b';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#f4f8ff';ctx.fillRect(0,0,W,H);
 
-  const scale=Math.min(W,H)*0.055;
+  const scale=Math.min(W,H)*0.055*isoZoom;
   const cx=W*0.5,cy=H*0.52;
 
   const ryRad=isoAngleY*Math.PI/180;
@@ -342,16 +409,16 @@ function drawIso(){
     }
 
     // Determine which faces are visible based on view direction
-    face([0,1,2,3],LEFT+'88','#0f0d0b'); // bottom (usually hidden, draw anyway)
-    face([4,5,6,7],TOP+'cc',TOP); // top — most important
-    face([0,1,5,4],LEFT+'aa','#0f0d0b'); // front
-    face([1,2,6,5],RIGHT,'#0f0d0b'); // right
-    face([3,2,6,7],LEFT+'66','#0f0d0b'); // back
-    face([0,3,7,4],LEFT+'55','#0f0d0b'); // left
+    face([0,1,2,3],LEFT+'88','rgba(26,26,46,0.6)'); // bottom (usually hidden, draw anyway)
+    face([4,5,6,7],TOP+'cc',TOP+'aa'); // top — most important
+    face([0,1,5,4],LEFT+'aa','rgba(26,26,46,0.6)'); // front
+    face([1,2,6,5],RIGHT,'rgba(26,26,46,0.6)'); // right
+    face([3,2,6,7],LEFT+'66','rgba(26,26,46,0.6)'); // back
+    face([0,3,7,4],LEFT+'55','rgba(26,26,46,0.6)'); // left
   });
 
   // Legend
-  ctx.fillStyle='#716b62';ctx.font=`10px DM Mono`;ctx.textAlign='left';
+  ctx.fillStyle='#9090a0';ctx.font=`10px DM Mono`;ctx.textAlign='left';
   ctx.fillText('drag to rotate',6,H-6);
 }
 
@@ -393,6 +460,60 @@ document.getElementById('p-clear').addEventListener('click',()=>{setPreset('');r
   });
   document.addEventListener('pointerup',()=>{drag=false;el.style.cursor='grab';});
 })();
+
+// ── ZOOM ──────────────────────────────────────────────────────────────
+function updateZoomLabels(){
+  document.getElementById('iso-zoom-lbl').textContent=zoomLabel(isoZoom);
+  document.getElementById('proj-zoom-lbl').textContent=zoomLabel(projZoom);
+  // Dim the +/− buttons at limits
+  document.getElementById('iso-zoom-in').style.opacity=isoZoom>=ZOOM_STEPS.at(-1)?'.35':'1';
+  document.getElementById('iso-zoom-out').style.opacity=isoZoom<=ZOOM_STEPS[0]?'.35':'1';
+  document.getElementById('proj-zoom-in').style.opacity=projZoom>=ZOOM_STEPS.at(-1)?'.35':'1';
+  document.getElementById('proj-zoom-out').style.opacity=projZoom<=ZOOM_STEPS[0]?'.35':'1';
+}
+document.getElementById('iso-zoom-in').addEventListener('click',()=>{
+  isoZoom=stepUp(isoZoom);updateZoomLabels();drawIso();
+});
+document.getElementById('iso-zoom-out').addEventListener('click',()=>{
+  isoZoom=stepDown(isoZoom);updateZoomLabels();drawIso();
+});
+document.getElementById('proj-zoom-in').addEventListener('click',()=>{
+  projZoom=stepUp(projZoom);updateZoomLabels();
+  drawProj('cvs-front',getFront(),true);
+  drawProj('cvs-top',getTop(),false);
+  drawProj('cvs-side',getSide(),true);
+});
+document.getElementById('proj-zoom-out').addEventListener('click',()=>{
+  projZoom=stepDown(projZoom);updateZoomLabels();
+  drawProj('cvs-front',getFront(),true);
+  drawProj('cvs-top',getTop(),false);
+  drawProj('cvs-side',getSide(),true);
+});
+// Mouse-wheel zoom on iso canvas
+document.getElementById('iso-cvs').addEventListener('wheel',e=>{
+  e.preventDefault();
+  isoZoom=e.deltaY<0?stepUp(isoZoom):stepDown(isoZoom);
+  updateZoomLabels();drawIso();
+},{passive:false});
+// Pinch-zoom on iso canvas (touch)
+(function(){
+  let lastDist=null;
+  const el=document.getElementById('iso-cvs');
+  el.addEventListener('touchstart',e=>{if(e.touches.length===2)lastDist=null;},{passive:true});
+  el.addEventListener('touchmove',e=>{
+    if(e.touches.length!==2)return;
+    const dx=e.touches[0].clientX-e.touches[1].clientX;
+    const dy=e.touches[0].clientY-e.touches[1].clientY;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(lastDist!==null){
+      const ratio=dist/lastDist;
+      isoZoom=Math.max(ZOOM_STEPS[0],Math.min(ZOOM_STEPS.at(-1),isoZoom*ratio));
+      updateZoomLabels();drawIso();
+    }
+    lastDist=dist;
+  },{passive:true});
+})();
+updateZoomLabels();
 
 window.addEventListener('resize',renderAll);
 setPreset('L');renderAll();
